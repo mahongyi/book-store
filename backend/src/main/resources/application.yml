@@ -1,0 +1,62 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: bookstore-backend
+  profiles:
+    active: dev
+
+  jackson:
+    date-format: yyyy-MM-dd HH:mm:ss
+    time-zone: Asia/Shanghai
+
+  sql:
+    init:
+      mode: never
+
+mybatis-plus:
+  mapper-locations: classpath:mapper/**/*.xml
+  type-aliases-package: com.bookstore.**.entity
+  configuration:
+    map-underscore-to-camel-case: true
+    log-impl: org.apache.ibatis.logging.stdout.StdOutImpl
+  global-config:
+    db-config:
+      id-type: auto
+      logic-delete-field: is_deleted
+      logic-delete-value: 1
+      logic-not-delete-value: 0
+
+springdoc:
+  api-docs:
+    path: /api-docs
+  swagger-ui:
+    path: /swagger-ui.html
+
+jwt:
+  secret: YTk4ZjdmYjNhYzFmNDI4Y2IwZTY1M2Q1ZjY3ODkwMTJhYjRjZDZlZjEwMzU2Nzg5MDEyMzQ1Njc4OTAxMjM0
+  access-token-expiration: 900000
+  refresh-token-expiration: 604800000
+
+payment:
+  notify-domain: http://127.0.0.1:8080
+  alipay:
+    app-id: your_alipay_app_id
+    app-private-key: |
+      -----BEGIN RSA PRIVATE KEY-----
+      your_private_key_here
+      -----END RSA PRIVATE KEY-----
+    alipay-public-key: |
+      -----BEGIN PUBLIC KEY-----
+      your_alipay_public_key_here
+      -----END PUBLIC KEY-----
+    gateway-url: https://openapi-sandbox.dl.alipaydev.com/gateway.do
+  wechat-pay:
+    app-id: your_wechat_app_id
+    mch-id: your_merchant_id
+    api-key: your_api_key
+    api-v3-key: your_api_v3_key
+    private-key-path: /path/to/wechatpay_apiclient_key.pem
+    merchant-serial-no: your_merchant_cert_serial_no
+    domain: your_domain

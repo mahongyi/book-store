@@ -1,0 +1,28 @@
+spring:
+  datasource:
+    url: jdbc:h2:mem:bookstore;DB_CLOSE_DELAY=-1;MODE=MYSQL;DATABASE_TO_UPPER=false;NON_KEYWORDS=USER,ORDER
+    driver-class-name: org.h2.Driver
+    username: sa
+    password:
+
+  h2:
+    console:
+      enabled: true
+      path: /h2-console
+
+  sql:
+    init:
+      mode: embedded
+      schema-locations: classpath:db/dev-schema.sql
+      data-locations: classpath:db/dev-data.sql
+
+  autoconfigure:
+    exclude: org.springframework.boot.autoconfigure.data.redis.RedisAutoConfiguration
+
+  flyway:
+    enabled: false
+
+logging:
+  level:
+    com.bookstore: debug
+    org.springframework.security: debug
